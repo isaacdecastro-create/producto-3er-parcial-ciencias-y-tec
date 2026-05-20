@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Historia Clínica</title>
+    <style>
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #57c5b6;
+            --background-color: #f4f7f6;
+            --text-color: #222;
+            --card-bg: #ffffff;
+            --error-color: #d9534f;
+            --success-color: #5cb85c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Estilo para la imagen superior */
+        .imagen-superior {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto 20px auto;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            text-align: center;
+            border-bottom: 4px solid var(--secondary-color);
+            padding-bottom: 15px;
+            margin-top: 0;
+            font-size: 2rem;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            background-color: #eef7f6;
+            padding: 12px 16px;
+            border-left: 5px solid var(--secondary-color);
+            margin-top: 35px;
+            font-size: 1.4rem;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .form-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        textarea,
+        select {
+            padding: 14px;
+            border: 2px solid #bbb;
+            border-radius: 8px;
+            font-size: 1.15rem;
+            font-family: inherit;
+            color: #111;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            width: 100%;
+            box-sizing: border-box;
+            background-color: #fafafa;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: #fff;
+            box-shadow: 0 0 8px rgba(26, 95, 122, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            height: 110px;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 40px;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 10px rgba(26, 95, 122, 0.3);
+        }
+
+        button:hover {
+            background-color: #13465a;
+        }
+
+        #mensaje {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .msg-error {
+            color: var(--error-color);
+            background-color: #fdf2f2;
+            border: 1px solid var(--error-color);
+        }
+
+        .msg-success {
+            color: var(--success-color);
+            background-color: #f4fbf4;
+            border: 1px solid var(--success-color);
+        }
+
+        /* Estilo para los nombres al final de la página */
+        .creditos {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 1rem;
+            color: #555;
+        }
+        
+        .creditos strong {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="./logo medico.jpg" alt="Logo o Imagen Superior" class="imagen-superior">
+
+        <h2>Registro de Historia Clínica (NOM-168-SSA1-1998)</h2>
+        
+        <form id="hcForm" onsubmit="event.preventDefault(); enviar();">
+            
+            <h3>1. Datos Generales de la Ficha Identificación</h3>
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="medico_tratante">Médico Tratante:</label>
+                    <input type="text" id="medico_tratante" value="Dr. Chan" required>
+                </div>
+                <div class="input-box">
+                    <label for="fecha_hc">Fecha de Historia Clínica:</label>
+                    <input type="date" id="fecha_hc" value="2026-05-17" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="nombre">Nombre del Paciente:</label>
+                    <input type="text" id="nombre" value="Isaac De Castro" required>
+                </div>
+                <div class="input-box">
+                    <label for="edad">Edad (Años):</label>
+                    <input type="number" id="edad" value="17" min="0" required>
+                </div>
+                <div class="input-box">
+                    <label for="sexo">Sexo:</label>
+                    <select id="sexo" required>
+                        <option value="">Seleccione...</option>
+                        <option value="Femenino">Femenino</option>
+                        <option value="Masculino" selected>Masculino</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="fecha_nacimiento">Fecha de Nacimiento:</label>
+                    <input type="date" id="fecha_nacimiento" value="2008-11-15">
+                </div>
+                <div class="input-box">
+                    <label for="domicilio">Domicilio:</label>
+                    <input type="text" id="domicilio" value="Vistas de Chapultepec">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="text" id="telefono" value="664-769-1990">
+                </div>
+                <div class="input-box">
+                    <label for="familiar_responsable">Familiar Responsable:</label>
+                    <input type="text" id="familiar_responsable" value="Nancy Patricia (Madre)">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="religion">Religión:</label>
+                    <input type="text" id="religion" value="Católica">
+                </div>
+                <div class="input-box">
+                    <label for="peso">Peso (Kg):</label>
+                    <input type="number" step="0.01" id="peso" value="62.00">
+                </div>
+            </div>
+
+            <h3>2. Antecedentes Personales Patológicos</h3>
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="app_quirurgicos">Antecedentes Quirúrgicos:</label>
+                    <textarea id="app_quirurgicos">Ninguno. Niega cirugías previas.</textarea>
+                </div>
+                <div class="input-box">
+                    <label for="app_transfusionales">Antecedentes Transfusionales:</label>
+                    <textarea id="app_transfusionales">Niega antecedentes de transfusiones sanguíneas.</textarea>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="app_cronico">Enfermedades Crónico-Degenerativas:</label>
+                    <textarea id="app_cronico">Paciente sano. Niega enfermedades crónicas como asma, diabetes o hipertensión.</textarea>
+                </div>
+                <div class="input-box">
+                    <label for="app_alergias">Alergias:</label>
+                    <input type="text" id="app_alergias" value="Niega allergies a medicamentos o alimentos">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="app_hospitalizaciones">Hospitalizaciones Previas:</label>
+                    <textarea id="app_hospitalizaciones">Nunca ha sido hospitalizado.</textarea>
+                </div>
+                <div class="input-box">
+                    <label for="app_traumaticos">Traumatismos y Lesiones:</label>
+                    <textarea id="app_traumaticos">Sin lesiones, fracturas ni traumatismos de relevancia.</textarea>
+                </div>
+            </div>
+
+            <h3>3. Antecedentes Personales No Patológicos y Heredofamiliares</h3>
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="lugar_nacimiento">Lugar de Nacimiento:</label>
+                    <input type="text" id="lugar_nacimiento" value="Tijuana, México">
+                </div>
+                <div class="input-box">
+                    <label for="lugar_residencia">Lugar de Residencia:</label>
+                    <input type="text" id="lugar_residencia" value="Tijuana">
+                </div>
+                <div class="input-box">
+                    <label for="ocupacion">Ocupación Actual:</label>
+                    <input type="text" id="ocupacion" value="Estudiante">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="tipo_sangre">Tipo de Sangre:</label>
+                    <select id="tipo_sangre">
+                        <option value="">Seleccione...</option>
+                        <option value="O Negativo">O Negativo (O-)</option>
+                        <option value="O Positivo" selected>O Positivo (O+)</option>
+                        <option value="A Positivo">A Positivo (A+)</option>
+                        <option value="A Negativo">A Negativo (A-)</option>
+                    </select>
+                </div>
+                <div class="input-box">
+                    <label for="tabaquismo">Hábito Tabáquico:</label>
+                    <input type="text" id="tabaquismo" value="Nunca">
+                </div>
+                <div class="input-box">
+                    <label for="alcoholismo">Hábito Alcohólico:</label>
+                    <input type="text" id="alcoholismo" value="Niega">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="ahf">Antecedentes Hereditarios y Familiares (AHF):</label>
+                    <textarea id="ahf">Abuelo paterno con Hipertensión Arterial. Resto de familiares directos (padres y hermanos) sanos.</textarea>
+                </div>
+            </div>
+
+            <h3>4. Tratamiento y Suplementación Actual</h3>
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="medicacion">Medicación Actual:</label>
+                    <textarea id="medicacion">Ninguno. No consume medicamentos de forma regular.</textarea>
+                </div>
+                <div class="input-box">
+                    <label for="suplementos">Suplementos Alimentarios:</label>
+                    <textarea id="suplementos">Ninguno.</textarea>
+                </div>
+            </div>
+
+            <h3>5. Interrogatorio por Aparatos y Sistemas</h3>
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="sis_digestivo">Aparato Digestivo:</label>
+                    <textarea id="sis_digestivo">Apetito normal, niega náuseas, dolor abdominal, reflujo o trastornos de la evacuación.</textarea>
+                </div>
+                <div class="input-box">
+                    <label for="sis_urinario">Aparato Urinario:</label>
+                    <textarea id="sis_urinario">Micciones normales en frecuencia y características. Niega disuria o dolor lumbar.</textarea>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="sis_circulatorio">Aparato Circulatorio / Cardiovascular:</label>
+                    <textarea id="sis_circulatorio">Niega disnea de esfuerzo, palpitaciones o presencia de edema en extremidades.</textarea>
+                </div>
+                <div class="input-box">
+                    <label for="sis_musculo">Sistema Musculoesquelético:</label>
+                    <textarea id="sis_musculo">Integridad articular y muscular conservada, fuerza motriz normal sin dolores óseos.</textarea>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="sis_otros">Otros Sistemas (Respiratorio, Nervioso, Sentidos):</label>
+                    <textarea id="sis_otros">Respiratorio: Ventilación normal. Nervioso: Sueño reparador, sin cefaleas. Sentidos: Agudeza visual y auditiva normal de forma clínica.</textarea>
+                </div>
+            </div>
+
+            <h3>6. Exploración Física e Impresión Diagnóstica</h3>
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="ta">Tensión Arterial (TA):</label>
+                    <input type="text" id="ta" value="115/75 mmHg">
+                </div>
+                <div class="input-box">
+                    <label for="pulso">Pulso (lpm):</label>
+                    <input type="number" id="pulso" value="72">
+                </div>
+                <div class="input-box">
+                    <label for="fr">Frecuencia Resp. (FR):</label>
+                    <input type="number" id="fr" value="16">
+                </div>
+                <div class="input-box">
+                    <label for="sat">Saturación O2 (%):</label>
+                    <input type="number" id="sat" value="98">
+                </div>
+                <div class="input-box">
+                    <label for="temp">Temperatura (°C):</label>
+                    <input type="number" step="0.1" id="temp" value="36.5">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="input-box">
+                    <label for="padecimiento_actual">Evolución y Padecimiento Actual (Resumen Exploración):</label>
+                    <textarea id="padecimiento_actual">Paciente acude para valoración médica de rutina / certificado de salud escolar. Se observa paciente alerta, orientado, hidratado y clínicamente reactivo, con adecuada coloración cutánea, campos pulmonares limpios y ruidos cardíacos rítmicos sin agregados.</textarea>
+                </div>
+                <div class="input-box">
+                    <label for="impresion_diagnostica">Impresión Diagnóstica:</label>
+                    <textarea id="impresion_diagnostica">Paciente masculino de 17 años de edad clínicamente sano. Sin patologías agudas o crónicas detectables en este momento.</textarea>
+                </div>
+            </div>
+
+            <button type="submit">Guardar Historia Clínica</button>
+        </form>
+
+        <p id="mensaje"></p>
+
+        <footer class="creditos">
+            Elaborado por: <strong>Isaac De Castro</strong> y <strong>Montze Friaz</strong> &bull; Salón: <strong>602</strong>
+        </footer>
+    </div>
+
+    <script>
+        function enviar() {
+            const mensajeEl = document.getElementById("mensaje");
+            mensajeEl.className = ""; 
+            mensajeEl.innerText = "";
+
+            const datos = {
+                medico_tratante: document.getElementById("medico_tratante").value,
+                fecha_hc: document.getElementById("fecha_hc").value,
+                nombre: document.getElementById("nombre").value,
+                edad: document.getElementById("edad").value,
+                sexo: document.getElementById("sexo").value,
+                fecha_nacimiento: document.getElementById("fecha_nacimiento").value,
+                domicilio: document.getElementById("domicilio").value,
+                telefono: document.getElementById("telefono").value,
+                familiar_responsable: document.getElementById("familiar_responsable").value,
+                religion: document.getElementById("religion").value,
+                peso: document.getElementById("peso").value,
+                
+                app_quirurgicos: document.getElementById("app_quirurgicos").value,
+                app_transfusionales: document.getElementById("app_transfusionales").value,
+                app_cronico: document.getElementById("app_cronico").value,
+                app_alergias: document.getElementById("app_alergias").value,
+                app_hospitalizaciones: document.getElementById("app_hospitalizaciones").value,
+                app_traumaticos: document.getElementById("app_traumaticos").value,
+                
+                lugar_nacimiento: document.getElementById("lugar_nacimiento").value,
+                lugar_residencia: document.getElementById("lugar_residencia").value,
+                ocupacion: document.getElementById("ocupacion").value,
+                tipo_sangre: document.getElementById("tipo_sangre").value,
+                tabaquismo: document.getElementById("tabaquismo").value,
+                alcoholismo: document.getElementById("alcoholismo").value,
+                ahf: document.getElementById("ahf").value,
+                
+                medicacion: document.getElementById("medicacion").value,
+                suplementos: document.getElementById("suplementos").value,
+                
+                sis_digestivo: document.getElementById("sis_digestivo").value,
+                sis_urinario: document.getElementById("sis_urinario").value,
+                sis_circulatorio: document.getElementById("sis_circulatorio").value,
+                sis_musculo: document.getElementById("sis_musculo").value,
+                sis_otros: document.getElementById("sis_otros").value,
+                
+                ta: document.getElementById("ta").value,
+                pulso: document.getElementById("pulso").value,
+                fr: document.getElementById("fr").value,
+                sat: document.getElementById("sat").value,
+                temp: document.getElementById("temp").value,
+                padecimiento_actual: document.getElementById("padecimiento_actual").value,
+                impresion_diagnostica: document.getElementById("impresion_diagnostica").value
+            };
+
+            if(!datos.medico_tratante || !datos.nombre || !datos.edad || !datos.fecha_hc) {
+                mensajeEl.innerText = "Error: Completa los campos obligatorios principales (Médico Tratante, Fecha, Nombre y Edad).";
+                mensajeEl.classList.add("msg-error");
+                return;
+            }
+
+            mensajeEl.innerText = "Enviando datos clínicos de forma segura...";
+            mensajeEl.classList.add("msg-success");
+
+            fetch("https://script.google.com/macros/s/AKfycbykY77qkstzPZ__vXPWB4p3uNLLGPpNCXMn_FDsiEm9vdf1hq5WtKgnASdfmf23p4PmfA/exec", { 
+                method: "POST",
+                body: JSON.stringify(datos),
+                mode: "no-cors"
+            })
+            .then(() => {
+                mensajeEl.innerText = "Éxito: Historia Clínica enviada y respaldada correctamente.";
+                mensajeEl.className = "msg-success";
+            })
+            .catch((error) => {
+                console.error(error);
+                mensajeEl.innerText = "Error crítico de red al intentar registrar los datos.";
+                mensajeEl.className = "msg-error";
+            });
+        }
+    </script>
+</body>
+</html>
